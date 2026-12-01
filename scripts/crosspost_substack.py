@@ -7,7 +7,7 @@ from html.parser import HTMLParser
 
 import markdown
 
-from common import CANONICAL, DISCLAIMER, PipelineError, request_json
+from common import CANONICAL, PipelineError, request_json
 
 BASE = "https://mishimti.substack.com/api/v1"
 
@@ -62,7 +62,7 @@ def render_body(body, canonical):
     html = (
         f'<p>Originally published at <a href="{escape(canonical, quote=True)}">'
         f"{escape(canonical)}</a></p>\n"
-        + markdown.markdown(body) + f"\n<p>{DISCLAIMER}</p>"
+        + markdown.markdown(body)
     )
     parser = DraftHTML()
     parser.feed(html)

@@ -41,7 +41,6 @@ replace Mashal's editorial review of names, personal details, or public claims.
 Draft and companion start in `_drafts` and `editorial`. Resolve every
 `[ASK MASHAL: ...]`, independently verify public technical claims, and review
 privacy and voice. No source links or named references belong in the essay.
-The disclaimer is rendered by the site footer and appended to Substack drafts.
 
 Only Mashal's explicit publication approval may move an essay to `_posts`,
 set its actual publication date, and add its slug/date to the schedule.

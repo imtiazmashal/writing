@@ -10,7 +10,6 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 CANONICAL = "https://imtiazmashal.github.io/writing/"
-DISCLAIMER = "Views are my own and don't represent my employer."
 
 
 class PipelineError(RuntimeError):

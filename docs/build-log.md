@@ -33,3 +33,6 @@
   Moved it to `_posts`, removed the draft-only question, and retained its prose.
   Added a reviewed immediate-release exception without changing weekly gates
   for other posts. Disabled both crosspost flags; no social setup is needed.
+- Removed the automatically added employer statement from the site and draft
+  generation at Mashal's request, including the rule that required it.
+  Other privacy, canonical-link, asset and editorial checks remain in place.

@@ -12,7 +12,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from common import PipelineError, ROOT, read_post
-from check_site import Page
+from check_site import Page, main as check_site_main
 import pipeline
 from pipeline import GitHub, load_posts
 from privacy_lint import check_paths
@@ -63,6 +63,14 @@ class EditorialTests(unittest.TestCase):
 
 
 class BuiltSiteTests(unittest.TestCase):
+    def test_ordinary_page_does_not_require_extra_footer_text(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "_site").mkdir()
+            (root / "_site/index.html").write_text("<html><body><p>An essay.</p></body></html>")
+            with patch("check_site.ROOT", root), patch("builtins.print"):
+                check_site_main()
+
     def test_jekyll_seo_metadata_is_inert_not_an_executable_embed(self):
         page = Page()
         page.feed('<script type="application/ld+json">{"@type":"WebSite"}</script>')

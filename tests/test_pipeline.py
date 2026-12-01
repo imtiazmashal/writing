@@ -9,7 +9,7 @@ from urllib.error import HTTPError, URLError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from common import CANONICAL, DISCLAIMER, PipelineError, request_json
+from common import CANONICAL, PipelineError, request_json
 from crosspost_substack import BASE, Substack, render_body
 from pipeline import GitHub, approved_date, content_hash, distribute, healthy, plan, record_deploy, release_cutoff, validate_state
 from privacy_lint import allowed_url, scan, main as privacy_main
@@ -196,11 +196,13 @@ class SubstackTests(unittest.TestCase):
         with self.assertRaises(PipelineError):
             render_body("- Unsupported list", post()["canonical_url"])
 
-    def test_canonical_preface_and_disclaimer(self):
+    def test_canonical_preface_preserves_body_without_appending_text(self):
         html, document = render_body("## A heading\n\nA **useful** sentence.", post()["canonical_url"])
         self.assertIn("Originally published at", html)
-        self.assertIn(DISCLAIMER, html)
-        self.assertEqual(document["content"][1]["type"], "heading")
+        self.assertEqual([node["type"] for node in document["content"]],
+                         ["paragraph", "heading", "paragraph"])
+        self.assertEqual("".join(node["text"] for node in document["content"][-1]["content"]),
+                         "A useful sentence.")
 
     def test_only_draft_routes_allowed(self):
         client = Substack("synthetic-cookie", verified=True, transport=FakeSubstack())

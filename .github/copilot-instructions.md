@@ -30,7 +30,6 @@ internal code, colleague names without written consent, or private contact
 details. Never use workplace conversations as source material. Ask for explicit
 post-specific consent for personal-sensitive details, creator metrics, brands,
 or event details. Generalize lessons and leave uncertain details out.
-Every post displays: "Views are my own and don't represent my employer."
 Mashal alone approves the writing.
 
 ## Review first

@@ -3,7 +3,7 @@
 from html.parser import HTMLParser
 import sys
 
-from common import CANONICAL, DISCLAIMER, PipelineError, ROOT
+from common import CANONICAL, PipelineError, ROOT
 
 
 class Page(HTMLParser):
@@ -45,8 +45,6 @@ def main():
             page.feed(text)
             if page.errors:
                 raise PipelineError(" ".join(sorted(set(page.errors))))
-            if DISCLAIMER not in text and DISCLAIMER.replace("'", "&#39;") not in text:
-                raise PipelineError("Page disclaimer is missing.")
     print("Built-site privacy, canonical and asset checks passed.")
 
 
