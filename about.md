@@ -7,7 +7,7 @@ permalink: /about/
 
 I'm Mashal. I write about engineering, curiosity, and choosing your own path.
 
-I studied computer science at UC Berkeley, and on the nights I felt like crying, it helped to have people I could turn to and figure things out with. I've always been drawn to them. I've sat on committee boards, hosted events and led projects, and I'm usually the one bringing people together. That hasn't changed now that I'm a software engineer working in hardware security -- surprising, right?!
+I studied computer science at UC Berkeley, and that's where I noticed what really keeps me going: people. I've always been drawn to them. I've sat on committee boards, hosted events and led projects, and I'm usually the one bringing people together. That hasn't changed now that I'm a software engineer working in hardware security -- surprising, right?!
 
 What drives me is bridging gaps. Sometimes that happens through a conversation or a new connection. Sometimes it's a digital tool. At my best, it's a solution built once that others can pick up and use again and again.
 
