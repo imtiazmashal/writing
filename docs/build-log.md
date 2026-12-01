@@ -19,3 +19,7 @@
 - The initial private PR check intentionally cannot trust a scanner absent from
   its base commit; documented the one-time reviewed bootstrap rather than
   executing candidate code with secrets.
+- Added a mocked prepare-to-complete lifecycle check confirming future essays
+  are removed from the build snapshot and the first actual deploy is baselined.
+- The personal-account push initially lacked workflow authorization; resumed
+  only after the refreshed personal identity and workflow scope were verified.

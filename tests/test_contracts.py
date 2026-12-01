@@ -1,4 +1,7 @@
 from pathlib import Path
+import copy
+import json
+from datetime import datetime
 import re
 import sys
 import tempfile
@@ -9,6 +12,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from common import PipelineError, ROOT, read_post
+import pipeline
 from pipeline import GitHub, load_posts
 from privacy_lint import check_paths
 
@@ -118,6 +122,74 @@ class GitHubRecoveryTests(unittest.TestCase):
         with self.assertRaises(PipelineError):
             github.save({}, {})
         self.assertEqual(github.head, "old-head")
+
+
+class LifecycleTests(unittest.TestCase):
+    def test_prepare_freezes_future_posts_and_complete_records_real_baseline(self):
+        state = json.loads((ROOT / "_data/pipeline-runs.yml").read_text())
+
+        class FakeState:
+            head = None
+            saves = []
+
+            def __init__(self, *_):
+                pass
+
+            def load(self):
+                return copy.deepcopy(state), {}
+
+            def save(self, value, mapping):
+                self.saves.append(copy.deepcopy(value))
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "_data").mkdir()
+            (root / "editorial").mkdir()
+            (root / "_posts").mkdir()
+            entries = []
+            saved = {}
+            for slug, date in (("due", "2026-11-24T09:00:00-08:00"),
+                               ("future", "2030-01-08T09:00:00-08:00")):
+                entries.append({"slug": slug, "date": date})
+                canonical = f"https://imtiazmashal.github.io/writing/{slug}/"
+                notes = ["Clarity is useful.", "Work can teach.", "Begin with curiosity."]
+                metadata = dict(
+                    layout="post", title="A reflection", subtitle="On clarity",
+                    date=date, pillar="pivot", audience=["engineers"], tags=["clarity"],
+                    devices=[], crosspost={"substack": True, "linkedin": True},
+                    canonical_url=canonical, description="A reflection on clarity.",
+                )
+                text = "---\n" + yaml.safe_dump(metadata) + "---\n\n" + "\n\n".join(notes)
+                path = root / "_posts" / f"{date[:10]}-{slug}.md"
+                path.write_text(text)
+                saved[path] = text
+                companion = {"notes": notes, "linkedin": ("A clear useful reflection. " * 22) + canonical}
+                (root / "editorial" / f"{slug}.yml").write_text(yaml.safe_dump(companion))
+            (root / "_data/schedule.yml").write_text(yaml.safe_dump({
+                "timezone": "America/Los_Angeles", "posts": entries,
+            }))
+            environment = {"GH_TOKEN": "synthetic-token", "GITHUB_REPOSITORY": "imtiazmashal/writing",
+                           "GITHUB_SHA": "a" * 40, "PRIVACY_DENYLIST": "synthetic-private-rule"}
+            with patch.object(pipeline, "ROOT", root), patch.object(pipeline, "GitHub", FakeState), \
+                    patch.dict("os.environ", environment), patch("sys.argv", ["pipeline.py", "prepare"]), \
+                    patch.object(pipeline, "release_cutoff", return_value=datetime.fromisoformat("2026-11-24T09:00:00-08:00")):
+                pipeline.main()
+            release = json.loads((root / "release.json").read_text())
+            self.assertTrue(release["baseline"])
+            self.assertEqual(release["new"], [])
+            self.assertEqual(release["source_sha"], "a" * 40)
+            self.assertEqual([post["slug"] for post in release["eligible"]], ["due"])
+            self.assertFalse((root / "_posts/2030-01-08-future.md").exists())
+            # The reusable completion job checks out the same immutable source
+            # again; it does not share the build job's filtered working tree.
+            for path, text in saved.items():
+                path.write_text(text)
+            with patch.object(pipeline, "ROOT", root), patch.object(pipeline, "GitHub", FakeState), \
+                    patch.dict("os.environ", environment), patch("sys.argv", ["pipeline.py", "complete"]):
+                pipeline.main()
+            self.assertTrue(FakeState.saves[-1]["initialized"])
+            self.assertEqual(FakeState.saves[-1]["posts"], [])
+            self.assertEqual(FakeState.saves[-1]["seen"], ["due"])
 
 
 if __name__ == "__main__":

@@ -281,7 +281,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=["prepare", "complete", "validate"])
     args = parser.parse_args()
-    posts = load_posts()
+    posts = load_posts(ROOT)
     if args.command == "validate":
         print(f"Validated {len(posts)} approved posts; drafts remain unpublished.")
         return
@@ -290,7 +290,7 @@ def main():
     validate_state(state, mapping)
     if args.command == "prepare":
         terms = secret_terms(required=True)
-        check_paths([ROOT / post["path"] for post in posts] + list((ROOT / "editorial").glob("*.yml")), terms)
+        check_paths([ROOT / post["path"] for post in posts] + list((ROOT / "editorial").glob("*.yml")), terms, ROOT)
         now = datetime.now(timezone.utc)
         release = plan(posts, state, now)
         release["source_sha"] = required_env("GITHUB_SHA")
