@@ -9,7 +9,7 @@ I’m Mashal. I write about engineering, curiosity, and choosing your own path.
 
 I studied computer science at UC Berkeley. What carried me through the intense coursework and the sleepless nights wasn't willpower alone. It was the right people beside me.
 
-Human interaction is one of my favorite lived experiences and topics to work with. One of my strengths is bringing them together and connecting the dots between ideas, people and sources.
+Human interaction is one of my favorite lived experiences and topics to work with. One of my strengths is connecting the dots between ideas, people and sources.
 
 What drives me is bridging gaps. Sometimes that happens through a conversation or a new connection. Sometimes it's a digital tool. At my best, it's a solution built once that others can pick up and use again and again.
 
