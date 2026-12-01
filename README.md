@@ -1,11 +1,12 @@
 # Writing
 
 Personal essays on engineering, curiosity, and choosing your own path.
-Canonical home: https://imtiazmashal.github.io/writing/.
 
-**Review first:** the first essay is an unpublished draft. Deployment is off
-until Mashal explicitly configures and enables it. Merging this foundation does
-not publish any essay.
+## Recent writing
+
+- **[Why a security chip needed a UI](https://imtiazmashal.github.io/writing/why-a-security-chip-needed-a-ui/)** - November 30, 2026. On making invisible protection understandable.
+
+[All essays](https://imtiazmashal.github.io/writing/)
 
 ## Local checks
 
