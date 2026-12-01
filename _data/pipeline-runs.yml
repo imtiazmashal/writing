@@ -1,8 +1,10 @@
 {
   "schema_version": 1,
-  "initialized": false,
-  "cutoff": null,
-  "seen": [],
+  "initialized": true,
+  "cutoff": "2026-11-24T09:00:00-08:00",
+  "seen": [
+    "why-a-security-chip-needed-a-ui"
+  ],
   "posts": [],
   "unlock_issue": null
 }
