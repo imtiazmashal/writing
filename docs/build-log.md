@@ -1,0 +1,21 @@
+# Build log
+
+## 2026-11-30
+
+- Started a tracker-free Jekyll/minima project site and an unpublished essay.
+- Kept deployment opt-in and distribution draft-only. Pacific release gates
+  must handle daylight saving time; no fixed UTC hour is a year-round solution.
+- Initial permission denial blocked writes and verification; resumed after
+  interactive approval and verified the personal GitHub identity.
+- Kept private working instructions out of the public repository.
+- Added serialized, DST-aware releases, atomic state checkpoints, draft-only
+  Substack operations, one-time LinkedIn reminders, and the three-post gate.
+- Public-pattern checks and focused mock tests pass. No repository secrets or
+  publishing variables are configured; private lint and credentialed Substack
+  behavior cannot yet be certified.
+- Isolated Python dependencies required a checksum-verified mirror because
+  direct package downloads failed TLS negotiation. The portable Windows Ruby
+  build lacks native compilation tools; Linux CI will verify the Jekyll build.
+- The initial private PR check intentionally cannot trust a scanner absent from
+  its base commit; documented the one-time reviewed bootstrap rather than
+  executing candidate code with secrets.

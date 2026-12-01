@@ -1,0 +1,6 @@
+timezone: America/Los_Angeles
+weekday: Tuesday
+time: "09:00"
+# Only Mashal-approved _posts entries belong here. No draft is scheduled.
+# posts: [{slug: example, date: "2027-01-05T09:00:00-08:00"}]
+posts: []

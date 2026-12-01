@@ -1,0 +1,74 @@
+name: Reviewed Pages release
+on:
+  push:
+    branches: [main]
+  schedule:
+    # Both possible 09:00 Pacific hours. The planner gates on local time;
+    # daily retries recover delayed Actions runs without early publication.
+    - cron: "0 16,17 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: writing-release-and-state
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && vars.PUBLISHING_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    outputs:
+      source_sha: ${{ steps.source.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - id: source
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Privacy gate and freeze the eligible release set
+        run: python scripts/pipeline.py prepare
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PRIVACY_DENYLIST: ${{ secrets.PRIVACY_DENYLIST }}
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+      - run: bundle exec jekyll build --strict_front_matter --trace
+        env:
+          JEKYLL_ENV: production
+      - run: python scripts/check_site.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-plan
+          path: release.json
+          retention-days: 7
+  deploy:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+  distribute:
+    needs: [build, deploy]
+    uses: ./.github/workflows/crosspost-substack.yml
+    permissions:
+      contents: write
+      issues: write
+    with:
+      source_sha: ${{ needs.build.outputs.source_sha }}
+    secrets:
+      SUBSTACK_SID: ${{ secrets.SUBSTACK_SID }}

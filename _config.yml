@@ -1,0 +1,14 @@
+title: Mashal Imtiaz
+description: Essays on engineering, curiosity, and choosing your own path.
+author: Mashal Imtiaz
+url: https://imtiazmashal.github.io
+baseurl: /writing
+theme: minima
+lang: en
+timezone: America/Los_Angeles
+future: false
+show_excerpts: true
+permalink: /:title/
+header_pages: [about.md]
+plugins: [jekyll-feed, jekyll-seo-tag]
+exclude: [Gemfile, Gemfile.lock, README.md, docs, scripts, tests, requirements.txt, editorial, vendor, release.json, .tools, .venv]
