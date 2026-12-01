@@ -1,0 +1,29 @@
+summary: >-
+  An unpublished essay about making security understandable through a small
+  interface. Shipping details, ownership lessons, and exact visible fields
+  require Mashal's confirmation before scheduling.
+pillar: security
+audience: [early-career-engineers, product-curious-readers]
+linkedin: |
+  What does it take to make invisible work understandable?
+
+  One of my first shipped features brought security-processor information
+  into the Windows Security app. This essay is about the human side of that
+  work: what a small screen needs to explain, and why clarity belongs inside
+  engineering rather than at the end of it.
+
+  A person does not experience a product as a set of separate responsibilities.
+  They experience one moment of understanding or hesitation.
+
+  Invisible work still deserves an understandable surface.
+
+  If you are building something technical, try asking someone outside your
+  specialty what your explanation means to them. The gap is useful information.
+
+  https://imtiazmashal.github.io/writing/why-a-security-chip-needed-a-ui/
+
+  #Engineering #Security #Communication
+notes:
+  - "The interface is where a technical fact becomes someone's understanding."
+  - "Shared ownership still needs a shared picture of what done means."
+  - "Invisible work still deserves an understandable surface."

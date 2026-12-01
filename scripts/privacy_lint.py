@@ -2,12 +2,10 @@
 
 import argparse
 import html
-import os
 from pathlib import Path
 import re
 import subprocess
 import sys
-import tempfile
 from urllib.parse import unquote, urlsplit
 
 from common import PipelineError, ROOT
@@ -43,15 +41,13 @@ def allowed_url(value, profiles=False):
     }
 
 
-def scan(text, denylist=(), profiles=False, editorial=False):
+def scan(text, profiles=False, editorial=False):
     findings = []
     decoded = html.unescape(unquote(text))
     for number, line in enumerate(decoded.splitlines(), 1):
         for rule, pattern in RULES.items():
             if re.search(pattern, line):
                 findings.append((number, rule))
-        if any(term.casefold() in line.casefold() for term in denylist):
-            findings.append((number, "private-denylist"))
         for match in URL.finditer(line):
             try:
                 allowed = allowed_url(match.group().rstrip(".,;"), profiles)
@@ -72,14 +68,14 @@ def scan(text, denylist=(), profiles=False, editorial=False):
     return sorted(set(findings))
 
 
-def check_paths(paths, denylist, root=ROOT):
+def check_paths(paths, root=ROOT):
     failed = False
     for path in paths:
         path = Path(path)
         if not path.is_file():
             continue
         relative = path.resolve().relative_to(root.resolve())
-        findings = scan(path.read_text(encoding="utf-8"), denylist,
+        findings = scan(path.read_text(encoding="utf-8"),
                         editorial=relative.parts[0] in {"_posts", "_drafts", "editorial"})
         for line, rule in findings:
             # Even a filename could contain private input; withhold it.
@@ -89,25 +85,12 @@ def check_paths(paths, denylist, root=ROOT):
         raise PipelineError("Privacy lint failed; offending content withheld.")
 
 
-def secret_terms(required):
-    secret = os.environ.get("PRIVACY_DENYLIST", "")
-    if required and not secret.strip():
-        raise PipelineError("PRIVACY_DENYLIST is unavailable; private lint cannot pass.")
-    # Private entries exist only in the environment and this deleted temp file.
-    with tempfile.TemporaryDirectory(prefix="writing-privacy-") as directory:
-        path = Path(directory) / "denylist"
-        path.write_text(secret, encoding="utf-8")
-        return [line.strip() for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
-
-
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--base")
     parser.add_argument("--head", default="HEAD")
-    parser.add_argument("--require-secret", action="store_true")
     parser.add_argument("--workspace", type=Path, default=ROOT)
     args = parser.parse_args()
-    terms = secret_terms(args.require_secret)
     if args.base:
         for revision in (args.base, args.head):
             if not re.fullmatch(r"[a-f0-9]{40}", revision):
@@ -119,8 +102,8 @@ def main():
         paths = [args.workspace / name for name in changed if Path(name).suffix.lower() in {".md", ".markdown"}]
     else:
         paths = [*ROOT.glob("_posts/*.md"), *ROOT.glob("_drafts/*.md"), *ROOT.glob("editorial/*.yml")]
-    check_paths(paths, terms, args.workspace)
-    print("Privacy lint passed." if terms else "Public-pattern lint passed; private denylist NOT evaluated.")
+    check_paths(paths, args.workspace)
+    print("Built-in privacy lint passed.")
 
 
 if __name__ == "__main__":

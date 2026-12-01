@@ -1,0 +1,26 @@
+---
+---
+@import "minima";
+
+body {
+  color: #242424;
+  background: #fcfbf8;
+  font-size: 18px;
+  line-height: 1.75;
+}
+.wrapper { max-width: 720px; }
+a, a:visited { color: #235a78; text-decoration: underline; }
+a:hover { color: #153a4e; }
+a:focus-visible, button:focus-visible {
+  outline: 3px solid #865500;
+  outline-offset: 4px;
+}
+.site-title, .site-title:visited { color: #242424; }
+.post-meta, .footer-col-wrapper, .site-footer { color: #555; }
+.post-title { font-size: clamp(2rem, 7vw, 2.8rem); line-height: 1.2; }
+.subtitle { font-size: 1.15rem; color: #555; }
+.post-content h2 { font-size: 1.6rem; margin-top: 2rem; }
+.post-content h3 { font-size: 1.3rem; }
+.disclaimer { margin-top: 1rem; font-size: .9rem; }
+img { height: auto; }
+pre { overflow-x: auto; }

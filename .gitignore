@@ -1,0 +1,12 @@
+_site/
+.jekyll-cache/
+.sass-cache/
+.bundle/
+vendor/
+.tools/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+release.json
