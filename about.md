@@ -3,6 +3,8 @@ layout: page
 title: About
 permalink: /about/
 ---
+<div class="about-copy" markdown="1">
+
 I'm Mashal. I write about engineering, curiosity, and choosing your own path.
 
 I studied computer science at UC Berkeley, and that's where I noticed what really keeps me going: people. I've always been drawn to them. I've sat on committee boards, hosted events and led projects, and I'm usually the one bringing people together. That hasn't changed now that I'm a software engineer working in hardware security -- surprising, right?!
@@ -16,3 +18,5 @@ For fun, I create content and partner with brands I actually use. It's a differe
 I want complicated ideas to feel approachable without making them smaller than they are. This space is where I practice finding what's true and making it useful.
 
 If something here resonates, I'd love to hear from you. Those who know me know I'm always up for a conversation that lets me learn something, or someone, new.
+
+</div>
