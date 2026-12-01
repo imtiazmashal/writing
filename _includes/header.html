@@ -2,7 +2,14 @@
   <div class="wrapper">
     {%- assign default_paths = site.pages | map: "path" -%}
     {%- assign page_paths = site.header_pages | default: default_paths -%}
-    <a class="site-title" rel="author" href="https://github.com/imtiazmashal">{{ site.title | escape }}</a>
+    <div class="site-brand">
+      <a class="home-link" href="{{ '/' | relative_url }}" aria-label="Blog home">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="m3 10 9-7 9 7M5 9v12h5v-6h4v6h5V9"/>
+        </svg>
+      </a>
+      <a class="site-title" rel="author" href="https://github.com/imtiazmashal">{{ site.title | escape }}</a>
+    </div>
 
     {%- if page_paths -%}
       <nav class="site-nav">
