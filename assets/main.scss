@@ -30,7 +30,7 @@ a {
 }
 a:visited { color: var(--blue); }
 a:hover { color: var(--pink); }
-a:focus-visible, button:focus-visible {
+a:focus, button:focus {
   outline: 3px solid var(--pink);
   outline-offset: 4px;
   border-radius: 2px;
@@ -95,7 +95,7 @@ a:focus-visible, button:focus-visible {
   position: relative;
   margin-bottom: 1.75rem;
   padding-right: 1.25em;
-  font-size: clamp(2.6rem, 9vw, 4.25rem);
+  font-size: clamp(2rem, calc(1rem + 6vw), 4.25rem);
   font-weight: 750;
   letter-spacing: -.055em;
   line-height: 1.15;
@@ -167,7 +167,7 @@ pre { overflow-x: auto; }
 
 @media (max-width: 600px) {
   .site-header { padding: .75rem 0; }
-  .site-header .wrapper { gap: .5rem; }
+  .site-header .wrapper { gap: .5rem; flex-wrap: wrap; }
   .site-nav .page-link { margin: 0; padding-inline: .75rem; }
   .page-content { padding-top: 2rem; }
 }
