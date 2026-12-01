@@ -13,6 +13,8 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if "rss-subscribe" in (attrs.get("class") or "").split():
+            self.errors.append("RSS subscription markup is not allowed.")
         if tag == "img" and not attrs.get("alt", "").strip():
             self.errors.append("Image requires descriptive alt text.")
         if tag == "iframe" or (tag == "script" and (

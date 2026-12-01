@@ -63,6 +63,13 @@ class EditorialTests(unittest.TestCase):
 
 
 class BuiltSiteTests(unittest.TestCase):
+    def test_feed_discovery_is_allowed_but_hidden_subscription_markup_is_rejected(self):
+        page = Page()
+        page.feed('<link rel="alternate" type="application/atom+xml" href="/writing/feed.xml">')
+        self.assertEqual(page.errors, [])
+        page.feed('<p class="rss-subscribe" style="display:none">subscribe via RSS</p>')
+        self.assertTrue(page.errors)
+
     def test_ordinary_page_does_not_require_extra_footer_text(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

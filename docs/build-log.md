@@ -36,3 +36,6 @@
 - Removed the automatically added employer statement from the site and draft
   generation at Mashal's request, including the rule that required it.
   Other privacy, canonical-link, asset and editorial checks remain in place.
+- Replaced CSS-only RSS prompt suppression with a theme-compatible home layout
+  that omits the subscription markup. Kept feed generation and discovery.
+  Added a built-output guard against reintroducing hidden subscription markup.
