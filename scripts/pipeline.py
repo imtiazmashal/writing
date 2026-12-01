@@ -42,8 +42,12 @@ def release_cutoff(now):
     return candidate
 
 
-def approved_date(value):
+def approved_date(value, publish_now=False):
+    if type(publish_now) is not bool:
+        raise PipelineError("Immediate publication approval must be an explicit boolean.")
     date = timestamp(value)
+    if publish_now:
+        return date
     local = date.astimezone(PACIFIC)
     if local.weekday() != 1 or local.time() != time(9) or date.utcoffset() != local.utcoffset():
         raise PipelineError("Schedule requires Tuesday 09:00 with the correct Pacific offset.")
@@ -78,7 +82,7 @@ def validate_state(state, mapping):
             raise PipelineError("Invalid persisted completion flags.")
         if not re.fullmatch(r"[a-f0-9]{64}", row.get("content_hash", "")):
             raise PipelineError("Invalid persisted content hash.")
-        approved_date(row["date"])
+        approved_date(row["date"], row.get("publish_now", False))
         if row["substack_draft"] and slug not in mapping:
             raise PipelineError("Completed draft is missing its persisted ID.")
     if len(slugs) != len(set(slugs)) or not set(slugs).issubset(set(state["seen"])):
@@ -93,13 +97,15 @@ def load_posts(root=ROOT):
     if schedule.get("timezone") != "America/Los_Angeles" or not isinstance(entries, list):
         raise PipelineError("Invalid release schedule.")
     dates = {}
+    publish_now = {}
     for entry in entries:
         slug = entry["slug"]
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug) or slug in dates:
             raise PipelineError("Invalid or duplicate scheduled slug.")
-        dates[slug] = approved_date(entry["date"])
+        publish_now[slug] = entry.get("publish_now", False)
+        dates[slug] = approved_date(entry["date"], publish_now[slug])
     if len({date.isoformat() for date in dates.values()}) != len(dates):
-        raise PipelineError("Only one post may be scheduled in each weekly slot.")
+        raise PipelineError("Only one post may use each publication time.")
     posts = []
     for path in sorted((root / "_posts").glob("*.md")):
         match = re.fullmatch(r"\d{4}-\d{2}-\d{2}-(.+)\.md", path.name)
@@ -111,7 +117,7 @@ def load_posts(root=ROOT):
                     "devices", "crosspost", "canonical_url", "description"}
         if required - meta.keys() or "[ASK MASHAL:" in body or "[ASK MASHAL:" in str(meta):
             raise PipelineError("Published post is incomplete or contains unresolved questions.")
-        date = approved_date(meta["date"])
+        date = approved_date(meta["date"], publish_now.get(slug, False))
         if dates.get(slug) != date or path.name[:10] != date.astimezone(PACIFIC).date().isoformat():
             raise PipelineError("Post filename, date and approved schedule must agree.")
         if meta["canonical_url"] != f"{CANONICAL}{slug}/":
@@ -137,6 +143,7 @@ def load_posts(root=ROOT):
         if "[ASK MASHAL:" in str(companion):
             raise PipelineError("Companion contains unresolved questions.")
         posts.append({**meta, "date": date.isoformat(), "body": body, "slug": slug,
+                      "publish_now": publish_now[slug],
                       "path": str(path.relative_to(root)), "companion": companion})
     if set(dates) != {post["slug"] for post in posts}:
         raise PipelineError("Every schedule entry must have a reviewed post.")
@@ -145,7 +152,8 @@ def load_posts(root=ROOT):
 
 def plan(posts, state, now):
     cutoff = release_cutoff(now)
-    eligible = [post for post in posts if timestamp(post["date"]) <= cutoff]
+    eligible = [post for post in posts
+                if timestamp(post["date"]) <= (now if post.get("publish_now") else cutoff)]
     seen = set(state["seen"])
     tracked = {row["slug"]: row for row in state["posts"]}
     for post in eligible:
@@ -236,6 +244,7 @@ def record_deploy(release, state):
             "deployed": True, "substack_draft": False, "linkedin_issue": False,
             "privacy_lint": True, "manual_fixes": 0,
             "crosspost": post["crosspost"],
+            "publish_now": post.get("publish_now", False),
         })
     state["seen"] = sorted(set(state["seen"]) | {post["slug"] for post in release["eligible"]})
     state["cutoff"] = release["cutoff"]

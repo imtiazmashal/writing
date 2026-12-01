@@ -19,9 +19,10 @@ In the personal repository's GitHub settings:
    browser cookie header. It is an account credential; rotate it if exposed.
 5. Leave `SUBSTACK_DRAFTS_ENABLED` unset until a credentialed, draft-only contract
    check succeeds and Mashal explicitly approves using the unofficial adapter.
-6. Set `PUBLISHING_ENABLED` to `true` only when ready to approve the initial empty
-   site. The initial successful release establishes a baseline without creating
-   crossposts for old content. Confirm it runs before scheduling the first post.
+6. Set `PUBLISHING_ENABLED` to `true` only when Mashal approves the website
+   release. The initial successful release establishes a baseline without
+   creating crossposts for existing content; it may include an explicitly
+   approved first essay.
 
 The Actions token is GitHub's short-lived automation identity, not a personal
 or employer token. Its write access is limited to the distribution job in this
@@ -42,11 +43,17 @@ Draft and companion start in `_drafts` and `editorial`. Resolve every
 privacy and voice. No source links or named references belong in the essay.
 The disclaimer is rendered by the site footer and appended to Substack drafts.
 
-Only an approved editorial PR may move an essay to `_posts`, set its actual
-future publication date, and add its slug/date to the schedule. Dates must
-be Tuesday 09:00 Pacific with the correct seasonal offset. The filename's day,
-front-matter date and schedule date must agree. Keep the approved schedule
-entry after publication; it is part of the validation history.
+Only Mashal's explicit publication approval may move an essay to `_posts`,
+set its actual publication date, and add its slug/date to the schedule.
+Weekly dates must be Tuesday 09:00 Pacific with the correct seasonal offset.
+For an explicit "publish now" request, set `publish_now: true` on that essay's
+schedule entry and use its actual approval time with a UTC offset. This
+exception does not release other scheduled essays early. The filename's day,
+front-matter date and schedule date must agree. Keep the approved schedule entry
+after publication; it is part of the validation history.
+
+The first essay was explicitly approved for immediate website publication.
+Its `crosspost` flags are both `false`; Substack and LinkedIn remain unused.
 
 The draft's distant date is a safety sentinel, not an approved schedule.
 Never schedule an unresolved draft. Substack and LinkedIn companions require

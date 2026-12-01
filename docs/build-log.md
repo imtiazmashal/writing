@@ -29,3 +29,7 @@
 - Simplified privacy checks at Mashal's request: removed the custom private
   list and its secret requirement. Built-in checks and editorial review remain.
   Preserved her saved essay edits unchanged in the unpublished draft.
+- Received explicit approval to publish the edited first essay immediately.
+  Moved it to `_posts`, removed the draft-only question, and retained its prose.
+  Added a reviewed immediate-release exception without changing weekly gates
+  for other posts. Disabled both crosspost flags; no social setup is needed.

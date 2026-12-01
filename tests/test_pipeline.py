@@ -46,6 +46,27 @@ class SchedulingTests(unittest.TestCase):
             with self.subTest(value=value), self.assertRaises(PipelineError):
                 approved_date(value)
 
+    def test_immediate_approval_requires_boolean_and_explicit_timezone(self):
+        date = "2026-11-30T19:29:00-08:00"
+        self.assertEqual(approved_date(date, True).isoformat(), date)
+        for value, approval in [(date, "true"), ("2026-11-30T19:29:00", True)]:
+            with self.subTest(value=value, approval=approval), self.assertRaises(PipelineError):
+                approved_date(value, approval)
+
+    def test_immediate_publication_does_not_wait_for_tuesday_or_release_future_text(self):
+        now = datetime.fromisoformat("2026-11-30T19:29:00-08:00")
+        ready = {**post(date=now.isoformat()), "publish_now": True}
+        future = {**post("later", "2026-11-30T19:30:00-08:00"), "publish_now": True}
+        weekly = post("weekly", "2026-12-01T09:00:00-08:00")
+        state = initial()
+        record_deploy(plan([], state, now), state)
+        release = plan([ready, future, weekly], state, now)
+        self.assertEqual(release["eligible"], [ready])
+        self.assertEqual(release["new"], [ready])
+        record_deploy(release, state)
+        validate_state(state, {})
+        self.assertEqual(plan([ready, future, weekly], state, now)["new"], [])
+
     def test_first_deploy_is_baseline_not_backfill(self):
         state = initial()
         release = plan([post()], state, datetime.fromisoformat("2027-01-05T17:01:00+00:00"))

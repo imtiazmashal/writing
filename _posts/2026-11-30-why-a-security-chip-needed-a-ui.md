@@ -2,14 +2,14 @@
 layout: post
 title: "Why a security chip needed a UI"
 subtitle: "On making invisible protection understandable"
-date: 2099-01-06 09:00:00 -0800
+date: "2026-11-30T19:29:00-08:00"
 pillar: security
 audience: [early-career-engineers, product-curious-readers]
 tags: [security, engineering, communication]
 devices: ["Supported Windows 11 PCs with Microsoft Pluton; see scope in essay"]
 crosspost:
-  substack: true
-  linkedin: true
+  substack: false
+  linkedin: false
 canonical_url: https://imtiazmashal.github.io/writing/why-a-security-chip-needed-a-ui/
 description: "What making security visible can teach us about clarity, shared ownership, and the work of shipping."
 ---
@@ -60,11 +60,6 @@ Windows PC or other device ecosystem. The supported edition scope used here
 is Windows Pro, Enterprise, Pro Education/SE, and Education. The information a
 person sees can depend on their hardware and configuration; this is not a
 claim that every edition or device has the same screen.
-
-[ASK MASHAL: Describe only the fields a user can publicly see in the shipped
-Windows Security surface you worked on. The general processor and edition
-claims have been checked publicly; exact UI fields still need public
-verification before publication. No partner-specific details.]
 
 Making protection visible is not the same as making a promise about everything
 it can protect. Clear language needs that boundary. Otherwise, a reassuring

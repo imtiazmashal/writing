@@ -19,11 +19,14 @@ from privacy_lint import check_paths
 
 
 class EditorialTests(unittest.TestCase):
-    def test_initial_essay_is_unpublished_and_not_scheduled(self):
-        self.assertEqual(load_posts(), [])
-        self.assertFalse(list((ROOT / "_posts").glob("*.md")))
-        metadata, body = read_post(ROOT / "_drafts/why-a-security-chip-needed-a-ui.md")
-        self.assertIn("[ASK MASHAL:", body)
+    def test_approved_essay_is_ready_for_immediate_website_publication_only(self):
+        posts = load_posts()
+        self.assertEqual(len(posts), 1)
+        self.assertTrue(posts[0]["publish_now"])
+        self.assertEqual(posts[0]["crosspost"], {"substack": False, "linkedin": False})
+        self.assertFalse((ROOT / "_drafts/why-a-security-chip-needed-a-ui.md").exists())
+        metadata, body = read_post(ROOT / posts[0]["path"])
+        self.assertNotIn("[ASK MASHAL:", body)
         self.assertGreaterEqual(len(body.split()), 800)
         self.assertLessEqual(len(body.split()), 1400)
         self.assertLessEqual(len(re.findall(r"^## ", body, re.MULTILINE)), 3)
@@ -40,11 +43,13 @@ class EditorialTests(unittest.TestCase):
             root = Path(directory)
             (root / "_data").mkdir()
             (root / "_posts").mkdir()
+            (root / "editorial").mkdir()
             (root / "_data/schedule.yml").write_text(
-                'timezone: America/Los_Angeles\nposts: []\n')
-            draft = (ROOT / "_drafts/why-a-security-chip-needed-a-ui.md").read_text()
-            (root / "_posts/2027-01-05-example.md").write_text(draft)
-            with self.assertRaises(PipelineError):
+                (ROOT / "_data/schedule.yml").read_text())
+            source = ROOT / "_posts/2026-11-30-why-a-security-chip-needed-a-ui.md"
+            draft = source.read_text() + "\n[ASK MASHAL: Resolve this before publication.]\n"
+            (root / "_posts" / source.name).write_text(draft)
+            with self.assertRaisesRegex(PipelineError, "unresolved questions"):
                 load_posts(root)
 
     def test_full_changed_file_scan_checks_existing_text(self):

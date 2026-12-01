@@ -10,6 +10,11 @@ main push publishes a future essay early. The second wake-up and daily retries
 are harmless. Builds remove all not-yet-due posts before Jekyll runs, and
 `future: false` is a second guard.
 
+An explicit "publish now" approval is recorded with `publish_now: true` on
+that essay's schedule entry. It uses its actual timestamp instead of waiting
+for Tuesday; it still cannot deploy before that timestamp. Other essays retain
+the weekly gate. Per-post crosspost flags can keep a release website-only.
+
 A main push may update the empty site or already eligible content only after
 publishing is enabled. Pages deploys use the protected environment. The
 distribution workflow is reusable, invoked only after the actual Pages job
