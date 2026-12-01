@@ -22,7 +22,10 @@ body {
 }
 
 .wrapper { max-width: 720px; }
-.about-copy { font-family: Georgia, "Times New Roman", serif; }
+.about-copy, .post:has(.about-copy) .post-title {
+  font-family: Georgia, "Times New Roman", serif;
+}
+.post:has(.about-copy) .post-title { font-weight: 700; }
 a {
   color: var(--cyan);
   text-decoration: underline;
@@ -169,6 +172,44 @@ a:focus, button:focus {
 }
 .site-footer nav { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; font-size: .9rem; }
 .site-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+.instagram-preview { max-width: 480px; margin-bottom: 2rem; }
+.instagram-preview .instagram-card {
+  display: block;
+  padding: .85rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--background);
+  color: var(--text);
+  text-decoration: none;
+}
+.instagram-preview .instagram-card:hover { border-color: var(--pink); }
+.instagram-card-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .25rem .75rem;
+  margin-bottom: .75rem;
+}
+.instagram-handle { color: var(--cyan); font-weight: 600; }
+.instagram-label {
+  color: var(--text);
+  font-size: .9rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.instagram-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .35rem;
+}
+.instagram-photos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 5px;
+}
 code, pre, .highlighter-rouge .highlight {
   border-color: var(--border);
   background: var(--surface);

@@ -1,4 +1,9 @@
 <footer class="site-footer h-card">
+  {% if page.layout == 'post' or page.url == '/about/' %}
+  <div class="wrapper">
+    {% include instagram-preview.html %}
+  </div>
+  {% endif %}
   <div class="wrapper">
     <p>{{ site.description | escape }}</p>
     <nav aria-label="Personal profiles">

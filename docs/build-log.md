@@ -39,3 +39,10 @@
 - Replaced CSS-only RSS prompt suppression with a theme-compatible home layout
   that omits the subscription markup. Kept feed generation and discovery.
   Added a built-output guard against reintroducing hidden subscription markup.
+- Matched the About heading to its serif body font with bold weight, preserving
+  the approved biography.
+- Added a reusable photo preview at the end of About and individual essays.
+  Only locally hosted photo crops are included; the card links to Instagram.
+  It is a static preview, not an automatically updating feed. An anonymous
+  check of Instagram's official profile embed loaded its frame but no profile
+  or photos, so a live embed is not enabled. No Meta assets load on the site.
