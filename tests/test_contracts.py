@@ -53,7 +53,7 @@ class EditorialTests(unittest.TestCase):
             candidate = root / "essay.md"
             candidate.write_text("Old text https://example.test\n\nNew safe text\n")
             with patch("builtins.print") as output, self.assertRaises(PipelineError):
-                check_paths([candidate], [], root)
+                check_paths([candidate], root)
             self.assertNotIn("example.test", str(output.call_args_list))
 
 
@@ -100,7 +100,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(checkout["with"]["ref"], "${{ inputs.source_sha }}")
         self.assertEqual(checkout["with"]["persist-credentials"], "false")
 
-    def test_secret_scanner_runs_only_trusted_code_with_read_only_token(self):
+    def test_builtin_scanner_runs_only_trusted_code_with_read_only_token(self):
         workflow = self.workflow("privacy-lint.yml")
         self.assertNotIn("pull_request_target", workflow["on"])
         self.assertEqual(workflow["permissions"], {"contents": "read"})
@@ -108,7 +108,9 @@ class WorkflowTests(unittest.TestCase):
         self.assertEqual(steps[0]["with"]["ref"], "${{ github.event.pull_request.base.sha }}")
         scan = steps[-1]
         self.assertIn("python trusted/scripts/privacy_lint.py", scan["run"])
-        self.assertIn("--workspace candidate --require-secret", scan["run"])
+        self.assertIn("--workspace candidate", scan["run"])
+        self.assertNotIn("--require-secret", scan["run"])
+        self.assertNotIn("secrets.", str(workflow))
         self.assertNotIn("candidate/scripts", scan["run"])
         for step in steps:
             self.assertNotIn("PRIVACY_DENYLIST", step.get("run", ""))
@@ -190,7 +192,7 @@ class LifecycleTests(unittest.TestCase):
                 "timezone": "America/Los_Angeles", "posts": entries,
             }))
             environment = {"GH_TOKEN": "synthetic-token", "GITHUB_REPOSITORY": "imtiazmashal/writing",
-                           "GITHUB_SHA": "a" * 40, "PRIVACY_DENYLIST": "synthetic-private-rule"}
+                           "GITHUB_SHA": "a" * 40}
             with patch.object(pipeline, "ROOT", root), patch.object(pipeline, "GitHub", FakeState), \
                     patch.dict("os.environ", environment), patch("sys.argv", ["pipeline.py", "prepare"]), \
                     patch.object(pipeline, "release_cutoff", return_value=datetime.fromisoformat("2026-11-24T09:00:00-08:00")):

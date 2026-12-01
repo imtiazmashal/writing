@@ -90,13 +90,12 @@ inspect draft state privately before retrying. Do not add broad write retries.
 ## Privacy and failures
 
 PR lint scans entire changed Markdown files, not just added lines, including
-new files and renames. Deleted files are skipped. The private denylist comes
-only from an Actions secret, is briefly materialized in a deleted temporary
-file, and is never echoed. The check reports rule names and line numbers,
+new files and renames. Deleted files are skipped. Built-in patterns run without
+any custom list, secret, or setup. The check reports rule names and line numbers,
 not matching content or possibly sensitive filenames.
 
 The deployment gate repeats privacy scanning on all post and companion text.
-Missing private rules fail closed. Pattern lint cannot recognize every name,
+Pattern lint cannot recognize every name,
 confidential idea, named source, paraphrase or personal disclosure; editorial
 review is mandatory. A clean machine result is never a confidentiality promise.
 

@@ -15,7 +15,7 @@ import yaml
 
 from common import CANONICAL, PipelineError, ROOT, read_post, request_json, required_env, write_json
 from crosspost_substack import Substack
-from privacy_lint import check_paths, secret_terms
+from privacy_lint import check_paths
 
 PACIFIC = ZoneInfo("America/Los_Angeles")
 BRANCH = "pipeline-state"
@@ -289,8 +289,7 @@ def main():
     state, mapping = github.load()
     validate_state(state, mapping)
     if args.command == "prepare":
-        terms = secret_terms(required=True)
-        check_paths([ROOT / post["path"] for post in posts] + list((ROOT / "editorial").glob("*.yml")), terms, ROOT)
+        check_paths([ROOT / post["path"] for post in posts] + list((ROOT / "editorial").glob("*.yml")), ROOT)
         now = datetime.now(timezone.utc)
         release = plan(posts, state, now)
         release["source_sha"] = required_env("GITHUB_SHA")
@@ -318,7 +317,7 @@ if __name__ == "__main__":
     try:
         main()
     except (PipelineError, KeyError, ValueError, OSError) as exc:
-        # Avoid values from YAML, cookies, remote content and private denylist.
+        # Avoid values from YAML, cookies and remote content.
         if isinstance(exc, PipelineError):
             sys.exit(str(exc))
         sys.exit("Invalid or unavailable pipeline input; review configuration without printing secrets.")

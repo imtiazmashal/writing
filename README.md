@@ -21,8 +21,8 @@ bundle exec jekyll build --strict_front_matter
 python scripts/check_site.py
 ```
 
-The local scanner without a secret checks public patterns only; it is not a
-private-denylist pass. Never use `--drafts` for a deployment build. Site content
+Built-in privacy checks run automatically without custom lists or secrets.
+Editorial review still matters. Never use `--drafts` for a deployment build. Site content
 uses project-site paths, no trackers, no remote fonts, and no analytics.
 
 See [setup and approval](docs/setup.md), [pipeline behavior](docs/pipeline.md),

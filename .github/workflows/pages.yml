@@ -33,7 +33,6 @@ jobs:
         run: python scripts/pipeline.py prepare
         env:
           GH_TOKEN: ${{ github.token }}
-          PRIVACY_DENYLIST: ${{ secrets.PRIVACY_DENYLIST }}
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3"

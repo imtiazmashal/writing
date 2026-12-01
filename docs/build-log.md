@@ -26,3 +26,6 @@
 - Linux CI built Jekyll successfully. Its output check initially treated inert
   SEO JSON-LD as executable JavaScript; corrected that distinction and added
   regression checks while keeping scripts, embeds and remote assets blocked.
+- Simplified privacy checks at Mashal's request: removed the custom private
+  list and its secret requirement. Built-in checks and editorial review remain.
+  Preserved her saved essay edits unchanged in the unpublished draft.

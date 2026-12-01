@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from common import CANONICAL, DISCLAIMER, PipelineError, request_json
 from crosspost_substack import BASE, Substack, render_body
 from pipeline import GitHub, approved_date, content_hash, distribute, healthy, plan, record_deploy, release_cutoff, validate_state
-from privacy_lint import allowed_url, scan, secret_terms
+from privacy_lint import allowed_url, scan, main as privacy_main
 
 
 def initial():
@@ -99,14 +99,16 @@ class PrivacyTests(unittest.TestCase):
             with self.subTest(rule=rule):
                 self.assertIn(rule, {found for _, found in scan(text)})
 
-    def test_private_denylist_casefolds_without_echoing_match(self):
-        result = scan("A Private-Test-Marker appears", ["private-test-marker"])
-        self.assertEqual(result, [(1, "private-denylist")])
-        self.assertNotIn("marker", str(result))
+    def test_built_in_findings_do_not_echo_matched_content(self):
+        result = scan("Contact person@example.test")
+        self.assertEqual(result, [(1, "email")])
+        self.assertNotIn("person@example.test", str(result))
 
-    def test_missing_secret_cannot_report_private_pass(self):
-        with patch.dict("os.environ", {}, clear=True), self.assertRaises(PipelineError):
-            secret_terms(required=True)
+    def test_builtin_cli_does_not_require_secrets(self):
+        with patch.dict("os.environ", {}, clear=True), \
+                patch("sys.argv", ["privacy_lint.py"]), patch("builtins.print") as output:
+            privacy_main()
+        output.assert_called_once_with("Built-in privacy lint passed.")
 
     def test_source_sections_and_footnotes_rejected_for_writing(self):
         self.assertTrue(scan("## Sources\nA source", editorial=True))

@@ -2,7 +2,7 @@
 
 Use only personal repository imtiazmashal/writing and personal GitHub identity.
 Never access employer accounts, repositories, tools, conversations, or materials.
-Never copy private working briefs, credentials, or denylist values into this repo.
+Never copy private working briefs or credentials into this repo.
 
 ## Voice
 
@@ -61,6 +61,7 @@ Jekyll/minima, mobile-first, accessible, no trackers or remote fonts. Descriptiv
 links, ordered headings, alt text, sufficient contrast. Never publish or send
 on Substack or LinkedIn. Substack's unofficial draft contract can change;
 document limitations and never claim credentialed success from mock tests.
-Secrets belong in GitHub settings, never chat. Serialize release and state updates
+Built-in privacy checks require no custom private list or secret. Distribution
+credentials belong in GitHub settings, never chat. Serialize release and state updates
 and fail closed on privacy, authentication, and persistence failures. Record
 pipeline changes and failures in `docs/build-log.md` without sensitive details.
