@@ -61,17 +61,17 @@ a:focus, button:focus {
 }
 .home-link, .home-link:visited { color: var(--cyan); }
 .home-link:hover { color: var(--pink); background: var(--surface); }
-.site-title, .site-title:visited {
+.site-title {
   color: var(--text);
   float: none;
-  font-size: clamp(1.2rem, 4vw, 1.5rem);
-  font-weight: 600;
-  letter-spacing: -.025em;
+  font-family: "Segoe Script", "Bradley Hand", "Brush Script MT", cursive;
+  font-size: clamp(.875rem, 6vw, 1.5rem);
+  font-weight: 400;
+  letter-spacing: normal;
   line-height: 1.4;
   text-decoration: none;
   white-space: nowrap;
 }
-.site-title:hover { color: var(--cyan); }
 .site-nav {
   position: static;
   float: none;
