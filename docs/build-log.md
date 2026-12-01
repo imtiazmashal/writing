@@ -23,3 +23,6 @@
   are removed from the build snapshot and the first actual deploy is baselined.
 - The personal-account push initially lacked workflow authorization; resumed
   only after the refreshed personal identity and workflow scope were verified.
+- Linux CI built Jekyll successfully. Its output check initially treated inert
+  SEO JSON-LD as executable JavaScript; corrected that distinction and added
+  regression checks while keeping scripts, embeds and remote assets blocked.

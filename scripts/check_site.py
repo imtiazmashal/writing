@@ -15,7 +15,9 @@ class Page(HTMLParser):
         attrs = dict(attrs)
         if tag == "img" and not attrs.get("alt", "").strip():
             self.errors.append("Image requires descriptive alt text.")
-        if tag in {"script", "iframe"}:
+        if tag == "iframe" or (tag == "script" and (
+            attrs.get("type") != "application/ld+json" or "src" in attrs
+        )):
             self.errors.append("Executable embeds are not allowed.")
         if tag == "link" and attrs.get("rel") == "canonical":
             if not attrs.get("href", "").startswith(CANONICAL):

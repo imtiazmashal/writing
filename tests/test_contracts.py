@@ -12,6 +12,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from common import PipelineError, ROOT, read_post
+from check_site import Page
 import pipeline
 from pipeline import GitHub, load_posts
 from privacy_lint import check_paths
@@ -54,6 +55,26 @@ class EditorialTests(unittest.TestCase):
             with patch("builtins.print") as output, self.assertRaises(PipelineError):
                 check_paths([candidate], [], root)
             self.assertNotIn("example.test", str(output.call_args_list))
+
+
+class BuiltSiteTests(unittest.TestCase):
+    def test_jekyll_seo_metadata_is_inert_not_an_executable_embed(self):
+        page = Page()
+        page.feed('<script type="application/ld+json">{"@type":"WebSite"}</script>')
+        self.assertEqual(page.errors, [])
+
+    def test_executable_embeds_and_remote_assets_remain_forbidden(self):
+        for html in [
+            "<script>alert(1)</script>",
+            '<script type="application/ld+json" src="/code.js"></script>',
+            '<iframe src="/embedded"></iframe>',
+            '<link rel="stylesheet" href="https://example.test/track.css">',
+            '<img src="https://example.test/pixel.png" alt="A tracker">',
+        ]:
+            with self.subTest(html=html):
+                page = Page()
+                page.feed(html)
+                self.assertTrue(page.errors)
 
 
 class WorkflowTests(unittest.TestCase):
