@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "initialized": true,
-  "cutoff": "2026-11-24T09:00:00-08:00",
+  "cutoff": "2026-12-01T09:00:00-08:00",
   "seen": [
     "why-a-security-chip-needed-a-ui"
   ],
