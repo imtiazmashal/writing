@@ -54,3 +54,7 @@
   The shared post layout already renders its title; the duplicate also became
   the homepage excerpt. Preserved all prose and shared styling, added a source
   regression check, and recorded the correction as a manual pipeline fix.
+- The correction's first release attempt stopped at the content-hash gate:
+  the manual reconciliation used Windows path separators rather than the
+  Linux release path. Reconciled that state hash to the Linux representation,
+  kept the manual-fix count, and reran the release without weakening the gate.
