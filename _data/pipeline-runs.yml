@@ -10,12 +10,12 @@
     {
       "slug": "how-your-laptop-proves-its-healthy",
       "date": "2026-12-07T16:51:00-08:00",
-      "content_hash": "090450e1ccc4634ae77a2d34ebf27f3e4d8900e26647a7ad7ea0680cb6e5fded",
+      "content_hash": "9dd5e6f23fc6cee16b76190e9e13873a3b0794bfb9527bbf41253acc432d1826",
       "deployed": true,
       "substack_draft": false,
       "linkedin_issue": false,
       "privacy_lint": true,
-      "manual_fixes": 0,
+      "manual_fixes": 1,
       "crosspost": {
         "substack": false,
         "linkedin": false
