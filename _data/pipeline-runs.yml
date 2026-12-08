@@ -3,8 +3,25 @@
   "initialized": true,
   "cutoff": "2026-12-01T09:00:00-08:00",
   "seen": [
+    "how-your-laptop-proves-its-healthy",
     "why-a-security-chip-needed-a-ui"
   ],
-  "posts": [],
+  "posts": [
+    {
+      "slug": "how-your-laptop-proves-its-healthy",
+      "date": "2026-12-07T16:51:00-08:00",
+      "content_hash": "090450e1ccc4634ae77a2d34ebf27f3e4d8900e26647a7ad7ea0680cb6e5fded",
+      "deployed": true,
+      "substack_draft": false,
+      "linkedin_issue": false,
+      "privacy_lint": true,
+      "manual_fixes": 0,
+      "crosspost": {
+        "substack": false,
+        "linkedin": false
+      },
+      "publish_now": true
+    }
+  ],
   "unlock_issue": null
 }
