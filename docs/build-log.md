@@ -50,3 +50,7 @@
   immediately. Preserved its approved title and body, added the matching
   immediate-release entry, and aligned the required companion Notes with the
   final prose. Both social crosspost flags remain disabled.
+- Removed the repeated Markdown title from the device-health essay body.
+  The shared post layout already renders its title; the duplicate also became
+  the homepage excerpt. Preserved all prose and shared styling, added a source
+  regression check, and recorded the correction as a manual pipeline fix.

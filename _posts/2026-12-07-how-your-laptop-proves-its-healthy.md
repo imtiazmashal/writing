@@ -15,8 +15,6 @@ crosspost:
 canonical_url: https://imtiazmashal.github.io/writing/how-your-laptop-proves-its-healthy/
 description: "A friendly Windows walkthrough from security chip to access decision, and why evidence is different from permission."
 ---
-# Security is just health for devices, even laptops get check-ups
-
 You open your laptop, sign in, and try to reach a work document. You have the right password. You approve the sign-in on your phone. You are, by every reasonable measure, you.
 
 But there is another question at the door.

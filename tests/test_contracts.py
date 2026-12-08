@@ -19,6 +19,12 @@ from privacy_lint import check_paths
 
 
 class EditorialTests(unittest.TestCase):
+    def test_post_bodies_start_with_prose_not_a_duplicate_page_title(self):
+        for post in load_posts():
+            with self.subTest(slug=post["slug"]):
+                self.assertNotRegex(post["body"], r"(?m)^# ")
+                self.assertFalse(post["body"].lstrip().startswith("#"))
+
     def test_approved_essay_is_ready_for_immediate_website_publication_only(self):
         posts = load_posts()
         self.assertEqual({post["slug"] for post in posts},
