@@ -21,9 +21,12 @@ from privacy_lint import check_paths
 class EditorialTests(unittest.TestCase):
     def test_approved_essay_is_ready_for_immediate_website_publication_only(self):
         posts = load_posts()
-        self.assertEqual(len(posts), 1)
-        self.assertTrue(posts[0]["publish_now"])
-        self.assertEqual(posts[0]["crosspost"], {"substack": False, "linkedin": False})
+        self.assertEqual({post["slug"] for post in posts},
+                         {"why-a-security-chip-needed-a-ui", "how-your-laptop-proves-its-healthy"})
+        for post in posts:
+            self.assertTrue(post["publish_now"])
+            self.assertEqual(post["crosspost"], {"substack": False, "linkedin": False})
+            self.assertFalse((ROOT / "_drafts" / f'{post["slug"]}.md').exists())
         self.assertFalse((ROOT / "_drafts/why-a-security-chip-needed-a-ui.md").exists())
         metadata, body = read_post(ROOT / posts[0]["path"])
         self.assertNotIn("[ASK MASHAL:", body)

@@ -1,0 +1,28 @@
+summary: >-
+  An accessible walkthrough of managed Windows device trust, from TPM-backed
+  startup evidence to compliance and an access decision. It distinguishes
+  measured state from policy, states the device scope, and explains the limits
+  of a healthy or compliant verdict.
+pillar: security
+audience: [curious-non-experts, nonprofit-it-admins, school-and-clinic-it-admins]
+linkedin: |
+  What does it mean when a laptop is called healthy?
+
+  A security chip does not decide whether you can open a file. It helps
+  protect evidence that other parts of a system verify and evaluate.
+  The organization's policy decides what that evidence means for access.
+
+  I wrote a friendly walkthrough of that chain on managed Windows devices,
+  including where the analogy of showing an ID at a door stops being useful.
+
+  Knowing who signed in and knowing whether their device meets requirements
+  answer different questions. Neither a security chip nor a compliant verdict
+  is a promise that nothing bad can happen afterward.
+
+  https://imtiazmashal.github.io/writing/how-your-laptop-proves-its-healthy/
+
+  #Security #Engineering
+notes:
+  - "Secure Boot checks signatures to help prevent untrusted startup software from running."
+  - "Knowing whether their device meets the organization's requirements answers a different question."
+  - "What it adds is a way to ask for evidence instead of relying only on a successful sign-in."

@@ -46,3 +46,7 @@
   It is a static preview, not an automatically updating feed. An anonymous
   check of Instagram's official profile embed loaded its frame but no profile
   or photos, so a live embed is not enabled. No Meta assets load on the site.
+- Received explicit approval to publish the final device-health essay
+  immediately. Preserved its approved title and body, added the matching
+  immediate-release entry, and aligned the required companion Notes with the
+  final prose. Both social crosspost flags remain disabled.
