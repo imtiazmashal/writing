@@ -15,6 +15,14 @@ that essay's schedule entry. It uses its actual timestamp instead of waiting
 for Tuesday; it still cannot deploy before that timestamp. Other essays retain
 the weekly gate. Per-post crosspost flags can keep a release website-only.
 
+After every approved publication, verify the live article, then add it first
+under Recent writing in the personal `imtiazmashal/imtiazmashal` profile README.
+Use its exact published title, canonical URL and publication date. Check for an
+existing entry, preserve older entries and other profile content, and verify
+the link on the public profile. This is agent follow-through with verified
+personal credentials, not an Actions job; no new secrets or permissions are
+required.
+
 A main push may update the empty site or already eligible content only after
 publishing is enabled. Pages deploys use the protected environment. The
 distribution workflow is reusable, invoked only after the actual Pages job

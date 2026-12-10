@@ -1,6 +1,12 @@
 # Personal writing project
 
 Use only personal repository imtiazmashal/writing and personal GitHub identity.
+After each approved blog publication, also update Recent writing in the personal
+profile repository imtiazmashal/imtiazmashal: newest first, exact published title,
+canonical URL and publication date, without duplicates or changes to older entries.
+Verify the article is live before adding it, then verify the public profile.
+Use verified personal credentials; this follow-through needs no new secrets
+or workflow permissions.
 Never access employer accounts, repositories, tools, conversations, or materials.
 Never copy private working briefs or credentials into this repo.
 

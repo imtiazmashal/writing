@@ -61,3 +61,7 @@
 - Published the explicitly approved, newly edited agent-decision essay through
   the immediate-release path. Kept its title and subtitle in layout metadata,
   preserved its prose, and left both social crosspost flags disabled.
+- Added profile Recent writing updates as a required publication follow-through:
+  verify the live essay, add its exact title and canonical link newest first,
+  preserve existing entries, and verify the public profile. No new credentials
+  or workflow permissions are needed.
