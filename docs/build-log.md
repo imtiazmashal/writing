@@ -58,3 +58,6 @@
   the manual reconciliation used Windows path separators rather than the
   Linux release path. Reconciled that state hash to the Linux representation,
   kept the manual-fix count, and reran the release without weakening the gate.
+- Published the explicitly approved, newly edited agent-decision essay through
+  the immediate-release path. Kept its title and subtitle in layout metadata,
+  preserved its prose, and left both social crosspost flags disabled.

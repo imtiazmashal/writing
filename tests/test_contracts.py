@@ -28,7 +28,8 @@ class EditorialTests(unittest.TestCase):
     def test_approved_essay_is_ready_for_immediate_website_publication_only(self):
         posts = load_posts()
         self.assertEqual({post["slug"] for post in posts},
-                         {"why-a-security-chip-needed-a-ui", "how-your-laptop-proves-its-healthy"})
+                         {"why-a-security-chip-needed-a-ui", "how-your-laptop-proves-its-healthy",
+                          "before-you-hand-over-the-keys"})
         for post in posts:
             self.assertTrue(post["publish_now"])
             self.assertEqual(post["crosspost"], {"substack": False, "linkedin": False})

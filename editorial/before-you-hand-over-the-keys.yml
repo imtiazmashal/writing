@@ -1,0 +1,24 @@
+summary: >-
+  An essay about defining a useful decision before giving an AI agent more
+  autonomy. Appointment and travel examples connect evaluation, enforced
+  boundaries, and learning from outcomes to the problem a person needs solved.
+pillar: ai
+audience: [engineers, product-builders, ai-curious-readers]
+linkedin: |
+  What does a good decision look like before an AI agent makes it?
+
+  A request to explore Thursday appointments isn't necessarily permission to
+  give up Tuesday. A cheaper flight isn't always a cheaper way home.
+  Those differences change what a useful product needs to do.
+
+  In this essay, I work through how we can define success, keep important
+  boundaries in the system itself, and check the actual outcome rather than
+  trusting a friendly confirmation. The interesting question isn't only
+  whether an agent can take the wheel. It's what we need to teach it before
+  handing over the keys.
+
+  https://imtiazmashal.github.io/writing/before-you-hand-over-the-keys/
+notes:
+  - "The demo is cheap to run again."
+  - "The agent got the fare right."
+  - "What I like about the Five Whys is that each answer gives you a better question."
