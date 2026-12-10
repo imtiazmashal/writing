@@ -3,6 +3,7 @@
   "initialized": true,
   "cutoff": "2026-12-08T09:00:00-08:00",
   "seen": [
+    "before-you-hand-over-the-keys",
     "how-your-laptop-proves-its-healthy",
     "why-a-security-chip-needed-a-ui"
   ],
@@ -16,6 +17,21 @@
       "linkedin_issue": false,
       "privacy_lint": true,
       "manual_fixes": 1,
+      "crosspost": {
+        "substack": false,
+        "linkedin": false
+      },
+      "publish_now": true
+    },
+    {
+      "slug": "before-you-hand-over-the-keys",
+      "date": "2026-12-09T22:14:00-08:00",
+      "content_hash": "3acf3c110b6fd2a4dc2f077c46b8c2e4eeccd2f0f0512b6f5222849d143b275e",
+      "deployed": true,
+      "substack_draft": false,
+      "linkedin_issue": false,
+      "privacy_lint": true,
+      "manual_fixes": 0,
       "crosspost": {
         "substack": false,
         "linkedin": false
