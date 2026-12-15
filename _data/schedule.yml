@@ -13,3 +13,6 @@ posts:
   - slug: before-you-hand-over-the-keys
     date: "2026-12-09T22:14:00-08:00"
     publish_now: true
+  - slug: compliance-is-engineering
+    date: "2026-12-15T11:06:00-08:00"
+    publish_now: true

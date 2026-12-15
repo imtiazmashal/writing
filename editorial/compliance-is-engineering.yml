@@ -1,0 +1,30 @@
+summary: >-
+  A personal cryptographic-refactoring example leads into compliance as an
+  engineering practice, not an end-of-project document. The essay explains
+  policy-as-code, evidence collection, SBOMs, and agent workflows while keeping
+  maintenance and the limits of automated assurance central.
+pillar: security
+audience: [engineers, tech-leads, security-and-compliance-curious-readers]
+linkedin: |
+  A requirement is not implemented because it appears in a document.
+
+  I refactored cryptographic code to meet a US federal cybersecurity
+  requirement, then validated it across CPU architectures and virtual
+  machines. The requirement did not remove the engineering work.
+  It gave that work another responsibility.
+
+  This essay follows that idea into policy-as-code, automated evidence,
+  software inventories, and the maintenance behind a useful agent workflow.
+
+  Automation can help us repeat checks and preserve context. It cannot
+  decide forever whether the checks still cover what matters.
+
+  If a control is part of your workflow, who owns keeping it useful?
+
+  https://imtiazmashal.github.io/writing/compliance-is-engineering/
+
+  #Engineering #Security
+notes:
+  - "Someone has to translate the requirement into a behavior the system actually has."
+  - "A check can run perfectly and still check the wrong thing."
+  - "Automation makes a process repeatable. It doesn't automatically make it right."

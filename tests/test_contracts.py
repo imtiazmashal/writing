@@ -29,7 +29,7 @@ class EditorialTests(unittest.TestCase):
         posts = load_posts()
         self.assertEqual({post["slug"] for post in posts},
                          {"why-a-security-chip-needed-a-ui", "how-your-laptop-proves-its-healthy",
-                          "before-you-hand-over-the-keys"})
+                          "before-you-hand-over-the-keys", "compliance-is-engineering"})
         for post in posts:
             self.assertTrue(post["publish_now"])
             self.assertEqual(post["crosspost"], {"substack": False, "linkedin": False})
@@ -70,6 +70,34 @@ class EditorialTests(unittest.TestCase):
             with patch("builtins.print") as output, self.assertRaises(PipelineError):
                 check_paths([candidate], root)
             self.assertNotIn("example.test", str(output.call_args_list))
+
+    def test_compliance_sources_exception_is_exact_and_post_specific(self):
+        relative = Path("_posts/2026-12-15-compliance-is-engineering.md")
+        approved = (ROOT / relative).read_text(encoding="utf-8")
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "_posts").mkdir()
+            candidate = root / relative
+            candidate.write_text(approved, encoding="utf-8")
+            check_paths([candidate], root)
+            cases = [
+                (relative, approved.replace("### Sources", "### References")),
+                (relative, approved.replace("https://www.cisa.gov/securebydesign",
+                                            "https://www.cisa.gov/securebydesign?extra=1")),
+                (relative, approved.replace("### Sources", "## Sources\n\n### Sources")),
+                (relative, approved.replace("### Sources",
+                                            "https://example.test\n\n### Sources")),
+                (relative, approved.replace("### Sources",
+                                            "Contact person@example.test\n\n### Sources")),
+                (relative, approved + "\nhttps://example.test\n"),
+                (Path("_posts/2026-12-15-another-essay.md"), approved),
+            ]
+            for index, (path, text) in enumerate(cases):
+                with self.subTest(path=path, variant=index):
+                    target = root / path
+                    target.write_text(text, encoding="utf-8")
+                    with patch("builtins.print"), self.assertRaises(PipelineError):
+                        check_paths([target], root)
 
 
 class BuiltSiteTests(unittest.TestCase):

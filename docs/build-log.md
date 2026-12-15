@@ -65,3 +65,13 @@
   verify the live essay, add its exact title and canonical link newest first,
   preserve existing entries, and verify the public profile. No new credentials
   or workflow permissions are needed.
+
+## 2026-12-15
+
+- Received explicit approval to publish the final compliance essay immediately
+  and to keep only its five approved source links. Scoped the gate exception to
+  the exact post path and exact trailing Sources block; all other content stays
+  subject to the existing checks. Added negative regression cases for changes
+  to links, sections, other posts and private content.
+- Kept the approved title in layout metadata, preserved the prose and sources,
+  aligned companion Notes with the final essay, and disabled both crossposts.

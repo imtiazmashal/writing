@@ -27,6 +27,8 @@ materials, thinkers, research, or reading recommendations in writing. No
 footnotes. Only own-post links in essays, own-profile links in the footer, and
 the essay's own canonical URL in companions. This stricter rule overrides
 suggestions to name thinkers or add sources.
+Mashal approved one post-specific exception: the five exact links in the
+compliance essay's final Sources block. No other sources or links are exempt.
 
 ## Privacy
 

@@ -32,6 +32,11 @@ distribution chain. State commits are not on main and cannot trigger loops.
 
 ## Durable state and new-post detection
 
+The compliance essay has an explicitly approved exception for its five-link
+Sources block. The privacy gate matches only that exact trailing block in that
+post's exact path; it still scans the rest of the file. Changed links, additional
+sections, other posts and all other privacy rules remain protected.
+
 The initial source copies of `_data/pipeline-runs.yml` and
 `_data/crosspost.json` are empty seeds. Runtime versions live on the separate
 state branch, named `pipeline-state`, under those same paths. That branch is
